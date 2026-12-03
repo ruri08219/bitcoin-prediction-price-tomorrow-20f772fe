@@ -30,7 +30,9 @@ def main():
     text = ENTRY.strip()
     assert text, "entry must not be empty"
     assert 1 <= len(text) <= 280, f"entry is {len(text)} chars, gate is 1-280"
-    out_dir = "/output"
+    # Output dir is overridable (ENTRY_OUT_DIR) so a harness can redirect
+    # the entry file without editing the code; default stays /output.
+    out_dir = os.environ.get("ENTRY_OUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     tmp = path + ".tmp"
